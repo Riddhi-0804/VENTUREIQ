@@ -1,0 +1,642 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono-card: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-viq-ink: #111318;
+  --color-viq-muted: #5b6370;
+  --color-viq-accent: #2c4e7f;
+  --color-viq-accent-hover: #223e67;
+  --color-viq-accent-soft: #edf2f8;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    margin: 0;
+  }
+
+  body {
+    font-family: var(--font-display);
+    background-color: #f3f5f7;
+    color: #111318;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+}
+
+/* Soft off-white / silver studio hero canvas */
+.viq-hero-canvas {
+  background:
+    radial-gradient(54% 58% at 72% 46%, rgba(44, 78, 127, 0.055) 0%, transparent 66%),
+    radial-gradient(62% 55% at 22% 20%, rgba(255, 255, 255, 0.92) 0%, transparent 68%),
+    linear-gradient(180deg, #f6f7f9 0%, #eff2f5 58%, #f4f6f8 100%);
+}
+
+/* Subtle frosted silver data card surface */
+.viq-data-node {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(246, 248, 250, 0.82) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(17, 19, 24, 0.075);
+  box-shadow:
+    0 14px 34px -18px rgba(15, 23, 42, 0.2),
+    0 2px 8px -2px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Silver elevated editorial panel */
+.viq-silver-panel {
+  background: linear-gradient(160deg, #ffffff 0%, #f5f7f9 100%);
+  border: 1px solid rgba(17, 19, 24, 0.075);
+  box-shadow:
+    0 12px 32px -24px rgba(15, 23, 42, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Subtle asynchronous drift for financial data nodes connected to the 3D card */
+@keyframes viq-node-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+@keyframes viq-node-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, -4px, 0);
+  }
+  50% {
+    transform: translate3d(0, 5px, 0);
+  }
+}
+
+@keyframes viq-node-drift-c {
+  0%,
+  100% {
+    transform: translate3d(0, 2px, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.viq-drift-a {
+  animation: viq-node-drift-a 7.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.viq-drift-b {
+  animation: viq-node-drift-b 8.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.viq-drift-c {
+  animation: viq-node-drift-c 6.9s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Quiet scroll indicator hairline drop */
+@keyframes viq-scroll-stem {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0;
+  }
+  35% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 0.75;
+  }
+  70% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+    opacity: 0.75;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0;
+  }
+}
+
+.viq-scroll-line {
+  animation: viq-scroll-stem 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes viq-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.viq-fade-up {
+  animation: viq-fade-up 340ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Tactile 3D lift & expand cue when clicking the card to open its control centre */
+.viq-card-transforming {
+  transform: scale3d(1.06, 1.06, 1) translate3d(0, -10px, 24px) rotateX(6deg);
+  filter: drop-shadow(0 28px 46px rgba(15, 23, 42, 0.28));
+}
+
+@keyframes viq-backdrop-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.viq-backdrop-fade {
+  animation: viq-backdrop-fade 220ms ease-out;
+}
+
+@keyframes viq-dashboard-expand {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) scale3d(0.84, 0.78, 1) translate3d(0, 18px, 0) rotateX(7deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1200px) scale3d(1, 1, 1) translate3d(0, 0, 0) rotateX(0deg);
+  }
+}
+
+.viq-dashboard-expand {
+  animation: viq-dashboard-expand 440ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: center center;
+}
+
+/* Clean custom range slider aligned with VENTUREIQ muted-blue + charcoal styling */
+.viq-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  height: 36px;
+  margin: 0;
+}
+
+.viq-slider:focus-visible {
+  outline: none;
+}
+
+.viq-slider::-webkit-slider-runnable-track {
+  height: 5px;
+  background: transparent;
+  border-radius: 999px;
+}
+
+.viq-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #14171d;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(17, 19, 24, 0.28), 0 0 0 1px rgba(17, 19, 24, 0.14);
+  margin-top: -6.5px;
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.viq-slider:hover::-webkit-slider-thumb,
+.viq-slider:active::-webkit-slider-thumb {
+  background: #2c4e7f;
+  transform: scale(1.12);
+}
+
+.viq-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgba(44, 78, 127, 0.28), 0 2px 8px rgba(17, 19, 24, 0.24);
+}
+
+.viq-slider::-moz-range-track {
+  height: 5px;
+  background: transparent;
+  border-radius: 999px;
+}
+
+.viq-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #14171d;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(17, 19, 24, 0.28), 0 0 0 1px rgba(17, 19, 24, 0.14);
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.viq-slider:hover::-moz-range-thumb,
+.viq-slider:active::-moz-range-thumb {
+  background: #2c4e7f;
+  transform: scale(1.12);
+}
+
+.viq-slider:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 4px rgba(44, 78, 127, 0.28), 0 2px 8px rgba(17, 19, 24, 0.24);
+}
+
+/* Soft studio light-grey canvas inspired by minimalist fintech showcases */
+.viq-studio-canvas {
+  background:
+    radial-gradient(65% 55% at 50% 42%, #f8f9fb 0%, #eff1f4 40%, #e1e5e9 100%);
+}
+
+/* Faint recessed studio stage plane echoing soft rounded minimalist surfaces */
+.viq-studio-stage {
+  background:
+    radial-gradient(90% 85% at 50% 18%, rgba(255, 255, 255, 0.72) 0%, rgba(244, 246, 248, 0.36) 56%, rgba(226, 230, 235, 0.14) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 32px 80px -36px rgba(15, 23, 42, 0.14),
+    0 4px 18px -6px rgba(15, 23, 42, 0.05);
+}
+
+/* 3D perspective stage */
+.viq-stage-perspective {
+  perspective: 1450px;
+  perspective-origin: 50% 48%;
+}
+
+/* Layer 2: Gentle compositor-only floating motion */
+@keyframes viq-float {
+  0%,
+  100% {
+    transform: translate3d(0, 5px, 0) rotateZ(-0.25deg);
+  }
+  50% {
+    transform: translate3d(0, -11px, 0) rotateZ(0.32deg);
+  }
+}
+
+/* Synchronized shadow float breathing */
+@keyframes viq-shadow-float {
+  0%,
+  100% {
+    transform: scale3d(1, 1, 1);
+    opacity: 0.48;
+  }
+  50% {
+    transform: scale3d(0.9, 0.86, 1);
+    opacity: 0.28;
+  }
+}
+
+/* Brief horizontal shadow pinch during 3D vertical-axis flip */
+@keyframes viq-shadow-flip-pulse {
+  0% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  42% {
+    transform: scaleX(0.34);
+    opacity: 0.52;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.viq-float-layer {
+  transform-style: preserve-3d;
+  animation: viq-float 6.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.viq-shadow-shift {
+  transform: translate3d(var(--shadow-x, 0px), var(--shadow-y, 0px), 0);
+  will-change: transform;
+}
+
+.viq-shadow-pulse-to-back {
+  animation: viq-shadow-flip-pulse 880ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.viq-shadow-pulse-to-front {
+  animation: viq-shadow-flip-pulse 880ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.viq-ambient-shadow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(12, 14, 18, 0.54) 0%,
+    rgba(12, 14, 18, 0.24) 38%,
+    rgba(12, 14, 18, 0.06) 64%,
+    transparent 78%
+  );
+  filter: blur(22px);
+  animation: viq-shadow-float 6.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.viq-contact-shadow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(10, 12, 16, 0.3) 0%,
+    rgba(10, 12, 16, 0.09) 48%,
+    transparent 76%
+  );
+  filter: blur(11px);
+  animation: viq-shadow-float 6.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Layer 3: Cursor-driven 3D tilt (driven by CSS variables via rAF lerp) */
+.viq-tilt-layer {
+  transform-style: preserve-3d;
+  transform:
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg))
+    scale3d(var(--card-scale, 1), var(--card-scale, 1), 1);
+  will-change: transform;
+}
+
+/* Layer 4: Physical 3D Y-axis flip rotor */
+.viq-flip-rotor {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 880ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: rotateY(0deg);
+  will-change: transform;
+}
+
+.viq-flip-rotor[data-flipped="true"] {
+  transform: rotateY(180deg);
+}
+
+/* Physical ISO/IEC 7810 ID-1 card faces with container-query proportional typography */
+.viq-card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 3.72% / 5.9%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  container-type: inline-size;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.viq-card-front {
+  transform: rotateY(0deg) translateZ(2.2px);
+}
+
+.viq-card-back {
+  transform: rotateY(180deg) translateZ(2.2px);
+}
+
+/* Stacked milled-metal inner slabs so the card reveals real thickness at 90deg */
+.viq-card-edge {
+  position: absolute;
+  inset: 0;
+  border-radius: 3.72% / 5.9%;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    #454851 0%,
+    #1c1e23 26%,
+    #363022 50%,
+    #14161a 76%,
+    #4e4633 100%
+  );
+  box-shadow: inset 0 0 0 1px rgba(218, 182, 102, 0.22);
+}
+
+.viq-card-edge-1 {
+  transform: translateZ(1.1px);
+}
+
+.viq-card-edge-2 {
+  transform: translateZ(0px);
+}
+
+.viq-card-edge-3 {
+  transform: translateZ(-1.1px);
+}
+
+/* Anodized black / charcoal metallic card base */
+.viq-obsidian-surface {
+  background:
+    radial-gradient(120% 105% at 14% 10%, rgba(84, 88, 99, 0.26) 0%, transparent 45%),
+    radial-gradient(92% 84% at 88% 92%, rgba(212, 168, 78, 0.1) 0%, transparent 50%),
+    linear-gradient(142deg, #1d1f24 0%, #101215 38%, #090a0c 72%, #141518 100%);
+  box-shadow:
+    inset 0 1px 0.75px rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0.75px rgba(255, 255, 255, 0.06),
+    inset 1px 0 0.75px rgba(255, 255, 255, 0.1),
+    inset -1px 0 0.75px rgba(220, 184, 106, 0.18);
+}
+
+/* Fine horizontal brushed-metal micro-grain */
+.viq-brushed-grain {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.019) 0px,
+      rgba(255, 255, 255, 0.019) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.008) 0px,
+      transparent 1px,
+      transparent 2px
+    );
+}
+
+/* Subtle diagonal glass sheen plane drifting slightly with cursor */
+.viq-ambient-glare {
+  background: linear-gradient(
+    114deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0.025) 36%,
+    transparent 36.6%,
+    transparent 100%
+  );
+  transform: translate3d(calc(var(--shine-norm-x, 0) * 5%), 0, 0);
+}
+
+/* Cursor-reactive specular lighting sweep (front) */
+.viq-shine-front {
+  background:
+    radial-gradient(
+      72% 72% at var(--shine-x, 26%) var(--shine-y, 20%),
+      rgba(255, 248, 228, 0.24) 0%,
+      rgba(222, 189, 120, 0.09) 24%,
+      rgba(255, 255, 255, 0.03) 48%,
+      transparent 74%
+    ),
+    linear-gradient(
+      118deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.045) 43%,
+      rgba(255, 244, 214, 0.085) 50%,
+      rgba(255, 255, 255, 0.025) 57%,
+      transparent 76%
+    );
+  opacity: var(--shine-opacity, 0.62);
+  mix-blend-mode: screen;
+  transition: opacity 260ms ease;
+}
+
+/* Cursor-reactive specular lighting sweep (back — mirrored so lamp stays fixed in world space) */
+.viq-shine-back {
+  background:
+    radial-gradient(
+      72% 72% at calc(100% - var(--shine-x, 68%)) var(--shine-y, 26%),
+      rgba(255, 248, 232, 0.22) 0%,
+      rgba(218, 184, 114, 0.075) 26%,
+      rgba(255, 255, 255, 0.025) 48%,
+      transparent 74%
+    ),
+    linear-gradient(
+      124deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.04) 46%,
+      rgba(255, 246, 220, 0.07) 52%,
+      transparent 72%
+    );
+  opacity: var(--shine-opacity, 0.58);
+  mix-blend-mode: screen;
+  transition: opacity 260ms ease;
+}
+
+/* Subtle metallic laser-etched typography */
+.viq-etched-text {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.78);
+}
+
+.viq-gold-text {
+  background: linear-gradient(135deg, #fbeab9 0%, #dab058 46%, #b28129 82%, #edd082 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* HiCo black satin magnetic stripe */
+.viq-mag-stripe {
+  background:
+    linear-gradient(
+      180deg,
+      #060709 0%,
+      #14161b 16%,
+      #1d2027 38%,
+      #101217 62%,
+      #181b21 84%,
+      #07080a 100%
+    );
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.075),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.045),
+    0 2px 6px rgba(0, 0, 0, 0.58);
+}
+
+/* Security signature strip with subtle diagonal guilloche pattern */
+.viq-signature-strip {
+  background:
+    repeating-linear-gradient(
+      -26deg,
+      rgba(154, 162, 174, 0.19) 0px,
+      rgba(154, 162, 174, 0.19) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    repeating-linear-gradient(
+      26deg,
+      rgba(196, 172, 120, 0.11) 0px,
+      rgba(196, 172, 120, 0.11) 1px,
+      transparent 1px,
+      transparent 7px
+    ),
+    linear-gradient(180deg, #f4f5f7 0%, #e9ecf0 54%, #e0e4e8 100%);
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.32),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.36);
+}
+
+/* Metallic security hologram foil shifting slightly with cursor position */
+.viq-hologram-foil {
+  background:
+    linear-gradient(
+      132deg,
+      #8f9aa8 0%,
+      #d6dce4 18%,
+      #b7cfc6 32%,
+      #eadca8 46%,
+      #c6d0e0 62%,
+      #9ea8b8 78%,
+      #dce2ea 100%
+    );
+  background-size: 220% 220%;
+  background-position: var(--shine-x, 38%) var(--shine-y, 44%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.34),
+    0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* Focus ring for keyboard accessibility */
+.viq-card-trigger:focus-visible {
+  outline: none;
+}
+
+.viq-card-trigger:focus-visible .viq-card-focus-halo {
+  opacity: 1;
+}
+
+/* Honor reduced-motion preferences strictly */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .viq-float-layer,
+  .viq-ambient-shadow,
+  .viq-contact-shadow,
+  .viq-shadow-pulse-to-back,
+  .viq-shadow-pulse-to-front,
+  .viq-drift-a,
+  .viq-drift-b,
+  .viq-drift-c,
+  .viq-scroll-line,
+  .viq-fade-up,
+  .viq-dashboard-expand,
+  .viq-backdrop-fade {
+    animation: none !important;
+  }
+
+  .viq-tilt-layer,
+  .viq-shadow-shift,
+  .viq-ambient-glare,
+  .viq-card-transforming {
+    transform: none !important;
+  }
+
+  .viq-flip-rotor {
+    transition-duration: 180ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "VENTUREIQ",
+  "description": "Interactive 3D credit card component showcase for VENTUREIQ — The AI Virtual CFO for Startups.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
